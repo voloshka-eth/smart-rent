@@ -1,0 +1,42 @@
+{
+  "input": "/mnt/data/rentals_v3.csv",
+  "sha256": "545ab087df34428139d8703ba07c54bf15dc5bea8e6c31d534bf2a36024f10e3",
+  "n": 9752,
+  "city_count": 9,
+  "group_count": 173,
+  "features_basic": 21,
+  "features_text": 42,
+  "features_gis": 28,
+  "features_full": 49,
+  "validation": "spatial",
+  "folds": 5,
+  "seed": 42,
+  "raw": {
+    "iterations": 500,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "random_strength": 1.0,
+    "loss_function": "RMSE"
+  },
+  "unit": {
+    "iterations": 600,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 8.0,
+    "random_strength": 1.0,
+    "loss_function": "RMSE"
+  },
+  "run_seconds": 38.04,
+  "models": [
+    "city_median_m2",
+    "linear_regression",
+    "catboost_basic",
+    "catboost_text",
+    "catboost_gis",
+    "catboost_full",
+    "catboost_unit",
+    "ensemble_50_50"
+  ],
+  "note": "exploratory CV, no temporal holdout; no target-derived input features"
+}

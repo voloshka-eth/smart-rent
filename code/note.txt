@@ -1,0 +1,12 @@
+SmartRent Etap 1 — odtworzenie wiersza 3 ordered TS
+
+python code/demo_ordered_ts.py
+
+Wynik:
+  (2500+3000)/(1+1)=2750 zł
+
+Podstawa:
+  Prokhorenkova et al., CatBoost: unbiased boosting with categorical features
+  sekcja 3.2, s. 3–4 (PDF), równania (4)–(5)
+  https://arxiv.org/pdf/1706.09516
+

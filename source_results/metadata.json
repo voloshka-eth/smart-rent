@@ -1,0 +1,30 @@
+{
+  "input": "/mnt/data/rentals_v3.csv",
+  "sha256": "545ab087df34428139d8703ba07c54bf15dc5bea8e6c31d534bf2a36024f10e3",
+  "n": 9752,
+  "n_features": 49,
+  "split": "GroupKFold by city | district / KFold(shuffle=True,random_state=42)",
+  "seed": 42,
+  "configs": {
+    "random_forest": {
+      "n_estimators": 200,
+      "max_depth": 18,
+      "min_samples_leaf": 2,
+      "max_features": 0.85
+    },
+    "extra_trees": {
+      "n_estimators": 200,
+      "max_depth": 18,
+      "min_samples_leaf": 2,
+      "max_features": 0.85
+    },
+    "hist_gradient_boosting": {
+      "max_iter": 300,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 3,
+      "early_stopping": true
+    }
+  },
+  "runtime_s": 74.19
+}

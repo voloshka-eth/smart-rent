@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 docs/
 slides/
 source_results/
@@ -54,7 +53,6 @@ credentials.json
 .idea/
 .DS_Store
 Thumbs.db
-=======
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -276,6 +274,13 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-.data/*
-.data/raw
->>>>>>> b0befeb3d112df3d7e5d6140a3c20902d4392f8b
+data/*
+data/raw
+data/
+wyniki_etap2/
+wyniki_tree_depth/
+wyniki_tuning/
+slides/
+docs/
+source_results/
+catboost_info/

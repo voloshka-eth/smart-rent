@@ -14,11 +14,11 @@ from sklearn.model_selection import GroupKFold
 from reproduce_comparison import CATS, BASE_NUM, GIS, make_x, median_city
 
 
-OUT = Path("wyniki_etap2")
+OUT = Path("wyniki_tree_depth")
 OUT.mkdir(exist_ok=True)
 
 # Dane i podział taki jak w Etapie 1.
-df = pd.read_csv("rentals_v3.csv")
+df = pd.read_csv("../data/rentals_v3.csv")
 text_cols = sorted(c for c in df if c.startswith("txt_"))
 features = CATS + BASE_NUM + text_cols + GIS
 if len(text_cols) != 21 or len(features) != 49:
@@ -48,7 +48,7 @@ predictions = {}
 base_predictions = np.zeros(len(df))
 fold_numbers = np.zeros(len(df), dtype=int)
 
-for depth in [4, 6, 8]:
+for depth in [2, 4, 6, 8, 10, 12]:
     oof = np.zeros(len(df))
 
     for fold_no, (train, test) in enumerate(folds, start=1):
@@ -60,7 +60,7 @@ for depth in [4, 6, 8]:
             random_strength=1,
             loss_function="RMSE",
             eval_metric="MAE",
-            random_seed=42,
+            random_seed=13,
             thread_count=4,
             verbose=False,
             allow_writing_files=False,
@@ -89,7 +89,7 @@ for depth in [4, 6, 8]:
                 plt.legend()
                 plt.tight_layout()
                 plt.savefig(OUT / "learning_curve.png", dpi=160)
-                plt.close()
+                plt.show()
 
     predictions[depth] = oof
 
@@ -109,13 +109,16 @@ for depth, pred in predictions.items():
 summary = pd.DataFrame(results)
 summary.to_csv(OUT / "depth_results.csv", index=False)
 
-plt.bar(summary["depth"].astype(str), summary["MAE"])
+plt.figure(figsize=(7,4))
+plt.plot(summary["depth"], summary["MAE"], marker="o", color="tab:orange", linewidth=2)
 plt.xlabel("Głębokość drzewa")
 plt.ylabel("Spatial CV MAE [zł]")
+
+plt.bar(summary["depth"].astype(str), summary["MAE"], alpha=0.6)
 plt.title("Wpływ parametru depth")
 plt.tight_layout()
 plt.savefig(OUT / "depth_comparison.png", dpi=160)
-plt.close()
+plt.show()
 
 baseline_mae = mean_absolute_error(y, base_predictions)
 catboost_mae = summary.loc[summary.depth == 6, "MAE"].iloc[0]
